@@ -152,7 +152,11 @@ export async function AboutView({ data }: { data: AboutData }) {
                           {item.role}
                         </h3>
 
-                        <OrgBadge name={item.organization} suffix={item.location ? ` · ${item.location}` : ""} />
+                        <OrgBadge
+                          name={item.organization}
+                          suffix={item.location ? ` · ${item.location}` : ""}
+                          logoUrl={item.logo_url}
+                        />
 
                         {item.summary && (
                           <p className="m-0 mt-4 font-sans text-[14.5px] leading-[1.7] text-[#526563] rtl:text-[17.5px]">
@@ -206,6 +210,7 @@ export async function AboutView({ data }: { data: AboutData }) {
                         <OrgBadge
                           name={item.institution}
                           suffix={item.location ? ` · ${item.location}` : ""}
+                          logoUrl={item.logo_url}
                         />
                         {item.description && (
                           <p className="m-0 mt-4 font-sans text-[14.5px] leading-[1.7] text-[#526563] rtl:text-[17.5px]">

@@ -22,6 +22,8 @@ const URL_FIELD_KEYS = new Set([
   "repository_url",
   "publication_url",
   "logoUrl",
+  "logo_url",
+  "image_url",
   "faviconUrl",
   "ogImageUrl",
   "apiBaseUrl",

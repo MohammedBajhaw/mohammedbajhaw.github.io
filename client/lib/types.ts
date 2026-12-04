@@ -34,6 +34,7 @@ export interface Education {
   degree: string;
   field: string | null;
   location: string | null;
+  logo_url?: string | null;
   start_year: string;
   end_year: string;
   description: string | null;
@@ -46,6 +47,7 @@ export interface Experience {
   role: string;
   organization: string;
   location: string | null;
+  logo_url?: string | null;
   start_date: string;
   end_date: string;
   is_current: boolean;

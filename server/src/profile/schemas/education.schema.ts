@@ -51,6 +51,9 @@ export class Education {
   @Prop({ trim: true })
   location?: string;
 
+  @Prop({ trim: true })
+  logo_url?: string;
+
   @Prop({ required: true, trim: true })
   start_year!: string;
 

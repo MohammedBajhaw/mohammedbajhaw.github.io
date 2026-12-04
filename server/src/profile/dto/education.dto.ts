@@ -3,10 +3,12 @@ import {
   IsInt,
   IsOptional,
   IsString,
+  Matches,
   MaxLength,
   Min,
   ValidateNested,
 } from 'class-validator';
+import { LOGO_URL_MESSAGE, LOGO_URL_PATTERN } from './profile-media.constants';
 
 export class EducationTranslationFieldsDto {
   @IsOptional()
@@ -66,6 +68,12 @@ export class CreateEducationDto {
   @MaxLength(120)
   location?: string;
 
+  @IsOptional()
+  @IsString()
+  @MaxLength(400)
+  @Matches(LOGO_URL_PATTERN, { message: LOGO_URL_MESSAGE })
+  logo_url?: string;
+
   @IsString()
   @MaxLength(20)
   start_year!: string;
@@ -111,6 +119,12 @@ export class UpdateEducationDto {
   @IsString()
   @MaxLength(120)
   location?: string;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(400)
+  @Matches(LOGO_URL_PATTERN, { message: LOGO_URL_MESSAGE })
+  logo_url?: string;
 
   @IsOptional()
   @IsString()

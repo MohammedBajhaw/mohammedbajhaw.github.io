@@ -5,10 +5,12 @@ import {
   IsInt,
   IsOptional,
   IsString,
+  Matches,
   MaxLength,
   Min,
   ValidateNested,
 } from 'class-validator';
+import { LOGO_URL_MESSAGE, LOGO_URL_PATTERN } from './profile-media.constants';
 
 export class ExperienceTranslationFieldsDto {
   @IsOptional()
@@ -73,6 +75,12 @@ export class CreateExperienceDto {
   @MaxLength(120)
   location?: string;
 
+  @IsOptional()
+  @IsString()
+  @MaxLength(400)
+  @Matches(LOGO_URL_PATTERN, { message: LOGO_URL_MESSAGE })
+  logo_url?: string;
+
   @IsString()
   @MaxLength(40)
   start_date!: string;
@@ -122,6 +130,12 @@ export class UpdateExperienceDto {
   @IsString()
   @MaxLength(120)
   location?: string;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(400)
+  @Matches(LOGO_URL_PATTERN, { message: LOGO_URL_MESSAGE })
+  logo_url?: string;
 
   @IsOptional()
   @IsString()
