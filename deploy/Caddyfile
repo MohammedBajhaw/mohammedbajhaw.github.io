@@ -8,6 +8,22 @@
 		max_size 55MB
 	}
 
+	@coach_localized_root path_regexp ^/(?:en|ar|tr)/adaptive-english-coach/?$
+	redir @coach_localized_root /adaptive-english-coach/ 308
+
+	@coach_localized_sub path_regexp coachloc ^/(?:en|ar|tr)(/adaptive-english-coach/.+)$
+	redir @coach_localized_sub {re.coachloc.1} 308
+
+	@coach_noslash path /adaptive-english-coach
+	redir @coach_noslash /adaptive-english-coach/ 308
+
+	@coach path /adaptive-english-coach/*
+	handle @coach {
+		reverse_proxy https://mohammedbajhaw.github.io {
+			header_up Host mohammedbajhaw.github.io
+		}
+	}
+
 	@api path /api/* /uploads/*
 	handle @api {
 		reverse_proxy server:4000
