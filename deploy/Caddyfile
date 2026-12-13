@@ -1,3 +1,8 @@
+# Redirect secondary domains permanently to the canonical domain so search engines index one host only.
+http://www.bajhaw.com, http://platform.bajhaw.com {
+	redir https://bajhaw.com{uri} permanent
+}
+
 # The only service reachable from outside. SITE_ADDRESS is your domain (HTTPS and certificates are automatic),
 # or http://localhost for a local trial.
 {$SITE_ADDRESS:localhost} {
@@ -32,6 +37,9 @@
 	handle {
 		reverse_proxy web:3000
 	}
+
+	@static_media path /_next/static/media/*
+	header @static_media X-Robots-Tag "noindex"
 
 	header {
 		-Server

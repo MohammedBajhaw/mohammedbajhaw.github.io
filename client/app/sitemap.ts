@@ -3,7 +3,7 @@ import { LOCALES, localePath } from "@/lib/i18n/config";
 import { getProjects, getPublicationIds } from "@/lib/services";
 import { absoluteUrl } from "@/lib/site";
 
-export const dynamic = "force-static";
+export const dynamic = "force-dynamic";
 
 type Entry = { path: string; lastModified?: Date; changeFrequency: "monthly" | "yearly"; priority: number };
 
