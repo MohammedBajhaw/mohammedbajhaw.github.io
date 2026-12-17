@@ -225,7 +225,7 @@ export async function AboutView({ data }: { data: AboutData }) {
                 {/* Full-width horizontal 2026 Innovation Award row */}
                 <Reveal delay={65}>
                   <Link
-                    href={href("/projects/autonomous-medical-search-rescue-robot")}
+                    href={href("/projects/offline-multi-sensor-ai-payload-for-usar")}
                     className="group w-full rounded-[28px] sm:rounded-[34px] bg-white border-0 p-7 sm:p-9 text-ink grid grid-cols-1 md:grid-cols-[220px_1fr] gap-5 md:gap-8"
                   >
                     <div>

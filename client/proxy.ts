@@ -1,6 +1,11 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { DEFAULT_LOCALE, LOCALES, LOCALE_COOKIE, isLocale, type Locale } from "@/lib/i18n/config";
 
+const LEGACY_PATHS: Record<string, string> = {
+  "/projects/autonomous-medical-search-rescue-robot": "/projects/offline-multi-sensor-ai-payload-for-usar",
+  "/publications/2": "/publications/6aff742530839dbff66d07b5",
+};
+
 /** Pick the visitor's locale: saved choice first, then the browser's Accept-Language, then English. */
 function preferredLocale(request: NextRequest): Locale {
   const saved = request.cookies.get(LOCALE_COOKIE)?.value;
@@ -20,11 +25,26 @@ function preferredLocale(request: NextRequest): Locale {
 
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
-  if (LOCALES.some((locale) => pathname === `/${locale}` || pathname.startsWith(`/${locale}/`))) return;
+  const matchedLocale = LOCALES.find((locale) => pathname === `/${locale}` || pathname.startsWith(`/${locale}/`));
+  const rest = matchedLocale ? pathname.slice(matchedLocale.length + 1) || "/" : pathname;
+  const normalizedRest = rest.length > 1 ? rest.replace(/\/+$/, "") : rest;
+  const mappedRest = LEGACY_PATHS[normalizedRest];
 
+  if (matchedLocale && !mappedRest) return;
+
+  const targetLocale = matchedLocale ?? preferredLocale(request);
+  const targetRest = mappedRest ?? rest;
   const url = request.nextUrl.clone();
-  url.pathname = `/${preferredLocale(request)}${pathname === "/" ? "" : pathname}`;
-  return NextResponse.redirect(url);
+  url.pathname = `/${targetLocale}${targetRest === "/" ? "" : targetRest}`;
+
+  // Use 301 so search engines permanently consolidate legacy unprefixed/renamed URLs into localized canonicals.
+  return NextResponse.redirect(url, {
+    status: 301,
+    headers: {
+      "Cache-Control": "private, no-store",
+      Vary: "Accept-Language, Cookie",
+    },
+  });
 }
 
 export const config = {
